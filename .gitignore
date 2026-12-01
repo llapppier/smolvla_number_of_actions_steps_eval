@@ -1,1 +1,25 @@
+# ============================================================
+# .gitignore
+# ============================================================
+# ---------- Python / editor junk ----------
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
 
+# ---------- Model weights & checkpoints (anywhere) ----------
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+
+# ---------- Dataset / media formats (anywhere) ----------
+*.parquet
+*.mp4
+*.zip
+
+# ---------- Logs & run markers ----------
+*.log
+DONE
