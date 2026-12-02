@@ -23,3 +23,6 @@ checkpoints/
 # ---------- Logs & run markers ----------
 *.log
 DONE
+
+#---------- hidden folders/caches
+.evalcache

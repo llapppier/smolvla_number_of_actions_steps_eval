@@ -1,0 +1,31 @@
+# Base-success sweep: n_action_steps=40, all tasks, one rollout per shipped state.
+# Same harness and seeding as the n=10 data, so repeat 0 is paired on (state, seed) with it.
+
+run_set: libero_10_nas40
+output: results/sweep_nas40
+env_lock: ENV.lock
+
+policy:
+  path: HuggingFaceVLA/smolvla_libero
+  device: cuda
+  rename_map: {}
+  overrides:
+    n_action_steps: 40    # the only thing this sweep varies (chunk_size is 50, so 50 is the max)
+    num_steps: 10
+
+suite: libero_10
+tasks: [0,1,2,3,4,5,6,7,8,9]
+states: [0, 50]
+repeats: 1
+max_steps: null
+
+render:
+  height: 256
+  width: 256
+
+determinism:
+  tf32: false
+  cudnn_benchmark: false
+  sdpa_backend: math
+
+debug_first_batch: true
