@@ -1,8 +1,8 @@
 # Base-success sweep: n_action_steps=1, all tasks, one rollout per shipped state.
 # Same harness and seeding as the n=10 data, so repeat 0 is paired on (state, seed) with it.
 
-run_set: libero_10_nas1
-output: results/sweep_nas1
+run_set: libero_10_nas5
+output: results/sweep_nas5
 env_lock: ENV.lock
 
 policy:
