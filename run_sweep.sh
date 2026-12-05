@@ -1,7 +1,11 @@
-# Base-success sweep on the home 4090: n_action_steps 30 and 50, all 40 tasks, 50 episodes each.
-# Run from eval_libero/ in the VANILLA LIBERO environment. Resumable.
-nohup bash -c 'for nas in  1 5 10 15 20 25 30 35 40 45 50; do
+# Execution-horizon sweep on the home 4090: all 40 tasks, 50 episodes each. Resumable.
+# MODEL picks configs/<MODEL>/. SHARDS: 6 for smolvla, 2 for pi05 (~9 GB GPU memory per shard).
+# Order: cheap levels first, n=1 last (by far the slowest).
+MODEL=pi05
+SHARDS=1
+nohup bash -c "for nas in 10 50 30 20 40 5 15 25 35 45 1; do
+#nohup bash -c "for nas in 1; do
   for s in libero_spatial libero_object libero_goal libero_10; do
-    python shard.py configs/${s}_nas${nas}.yaml 6 || exit 1
+    python shard.py configs/$MODEL/\${s}_nas\${nas}.yaml $SHARDS || exit 1
   done
-done' > sweep_4090.log 2>&1 &
+done" > sweep_4090_$MODEL.log 2>&1 &

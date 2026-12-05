@@ -256,7 +256,10 @@ def main(config_path, n_shards):
         sys.exit(f"{EVALRUN} not found in the current directory")
 
     out_path = Path(cfg["output"]) / cfg["run_set"] / f"{cfg['run_set']}.jsonl"
-    shard_dir = CACHE / cfg["run_set"]
+    # Per-model cache folder: run_set names repeat across models (libero_10_nas10),
+    # and a shared cache would make a new model "resume" from the other's episodes.
+    # SmolVLA configs have no policy.type, so their cache path is unchanged.
+    shard_dir = CACHE / cfg["policy"].get("type", "") / cfg["run_set"]
     shard_dir.mkdir(parents=True, exist_ok=True)
     tmpdir = Path(tempfile.mkdtemp(prefix="evalshard-"))
 

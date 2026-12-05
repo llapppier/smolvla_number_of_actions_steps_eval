@@ -27,8 +27,12 @@ import matplotlib.pyplot as plt
 
 # ── settings ─────────────────────────────────────────────────────────────────
 
-RESULTS = "results"
-OUT = "results/sweep_analysis"
+MODEL = "pi05"
+# smolvla | pi05 — reads results/<MODEL>/sweep_nas*/, writes results/<MODEL>/sweep_analysis/
+NAME = {"smolvla": "SmolVLA", "pi05": "π0.5"}[MODEL]
+
+RESULTS = f"results/{MODEL}"
+OUT = f"{RESULTS}/sweep_analysis"
 
 REPEATS = {0}
 # Which repeats to use. {0} keeps every level at 50 episodes per task and makes
@@ -300,7 +304,7 @@ def main():
     xaxis(ax)
     ax.set_ylabel("Success rate (%)")
     ax.set_ylim(0, 100)
-    ax.set_title("SmolVLA success vs. action chunk execution length", loc="left", color=INK,
+    ax.set_title(f"{NAME} success vs. action chunk execution length", loc="left", color=INK,
                  pad=24)
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=5, fontsize=8)
     save(fig, "fig1_suite_curves")

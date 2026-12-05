@@ -50,10 +50,30 @@ from lerobot.envs.utils import preprocess_observation
 def load_policy(cfg):
     """Policy plus the pre/post processor pipelines that wrap it."""
     from lerobot.policies import make_pre_post_processors
-    from lerobot.policies.smolvla import SmolVLAPolicy
+
+    # policy.type in the config picks the model; absent means smolvla.
+    kind = cfg["policy"].get("type", "smolvla")
+    if kind == "smolvla":
+        from lerobot.policies.smolvla import SmolVLAPolicy as Policy
+    elif kind == "pi05":
+        from lerobot.policies.pi05 import PI05Policy as Policy
+    else:
+        raise ValueError(f"unknown policy.type '{kind}'")
 
     path = cfg["policy"]["path"]
-    policy = SmolVLAPolicy.from_pretrained(path)
+    load_kwargs = {}
+    build = cfg["policy"].get("load_overrides") or {}
+    if build:
+        # Fields read while the network is BUILT (dtype, compile_model) must be set
+        # BEFORE the weights load; setting them afterwards only changes the record.
+        from lerobot.configs.policies import PreTrainedConfig
+        pcfg = PreTrainedConfig.from_pretrained(path)
+        for key, value in build.items():
+            if not hasattr(pcfg, key):
+                raise KeyError(f"policy.config has no field '{key}'")
+            setattr(pcfg, key, value)
+        load_kwargs["config"] = pcfg
+    policy = Policy.from_pretrained(path, **load_kwargs)
     policy.to(cfg["policy"]["device"])
     policy.eval()
 
